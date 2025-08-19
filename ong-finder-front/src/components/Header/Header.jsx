@@ -1,49 +1,69 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from '../../assets/icons/white-Logotipo.svg';
 import hamburgerMenu from '../../assets/icons/white-menu-hamburger.svg';
+import close from '../../assets/icons/white-close-icon.svg';
 import './Header.css';
 
 
 const Header = () => {
+    const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <header className="header container">
-            <div className="header-logo-image">
-                <Link to="/">
-                    <img src={logo} alt="LogoTipo" className="logo-image"/>
-                </Link>
-            </div>
+        <header className="header">
+            <div className="container">
+                <div className="header-logo-image">
+                    <Link to="/">
+                        <img src={logo} alt="LogoTipo" className="logo-image"/>
+                    </Link>
+                </div>
 
-            <nav className="nav-menu">
-                <input
-                    type="checkbox"
-                    name="menu-control"
-                    id="menu-control"
-                    className="menu-control"
-                />
-                <ul className="menu">
-                    <li className="menu-option">
-                        <Link to="">Início</Link>
-                    </li>
-                    <li className="menu-option">
-                        <Link to="">Sobre</Link>
-                    </li>
-                    <li className="menu-option">
-                        <Link to="">ONGs</Link>
-                    </li>
-                    <li className="menu-option">
-                        <Link to="">Fale Conosco</Link>
-                    </li>
-                </ul>
-                <label htmlFor="menu-control" className="menu-hamburger">
-                    <img src={hamburgerMenu} alt="Icone de menu hamburger" className="hamburger-icon" />
-                </label>
-            </nav>
+                <nav className="nav-menu">
+                    {!isOpen && (
+                        <button
+                            className="menu-hamburger"
+                            onClick={() => setIsOpen(true)}
+                        >
+                            <img
+                                src={hamburgerMenu}
+                                alt="Ícone de menu"
+                                className="hamburger-icon"
+                            />
+                        </button>
+                    )}
+                    <ul className={`menu ${isOpen ? "menu-open" : ""}`}>
+                        <li className="menu-option">
+                            <Link to="">Início</Link>
+                        </li>
+                        <li className="menu-option">
+                            <Link to="">Sobre</Link>
+                        </li>
+                        <li className="menu-option">
+                            <Link to="">ONGs</Link>
+                        </li>
+                        <li className="menu-option">
+                            <Link to="">Fale Conosco</Link>
+                        </li>
+                    </ul>
+                    {isOpen && (
+                        <button
+                            className="menu-close"
+                            onClick={() => setIsOpen(false)}
+                        >
+                            <img
+                                src={close}
+                                alt="Ícone de fechar"
+                                className="close-icon"
+                            />
+                        </button>
+                    )}
+                </nav>
 
-            <div className="container-btn">
-                <button className="btn-login btn-header">
-                    <Link to="">Entrar</Link>
-                </button>
+                <div className="container-btn">
+                    <button className="btn-login btn-header">
+                        <Link to="">Entrar</Link>
+                    </button>
+                </div>
             </div>
         </header>
     );
