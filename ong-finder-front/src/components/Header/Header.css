@@ -1,0 +1,61 @@
+.header {
+    display: flex;
+    align-items: center;
+    background-color: var(--background-header-color);
+    color: #FFFF;
+    height: 60px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo-image {
+    display: none;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: grey;
+    width: 60%;
+    height: 100%;
+    z-index: 9999;
+    transform: translateX(-120%);
+    transition: transform 0.5s ease;
+}
+.menu-open {
+    transform: translateX(0);
+}
+
+.menu-hamburger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    left: 0;
+    margin: 1rem;
+    z-index: 10000;
+}
+
+.menu-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+}
+
+.close-icon {
+    width: 100%;
+}
