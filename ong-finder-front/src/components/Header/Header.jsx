@@ -31,7 +31,16 @@ const Header = () => {
                             />
                         </button>
                     )}
+                    {isOpen && (
+                        <div
+                        className="overlay"
+                        onClick={() => setIsOpen(false)}
+                        ></div>
+                    )}
                     <ul className={`menu ${isOpen ? "menu-open" : ""}`}>
+                        <div className="header-menu">
+                            <h3 className="title-menu">Explorar</h3>
+                        </div>
                         <li className="menu-option">
                             <Link to="">Início</Link>
                         </li>
@@ -60,9 +69,8 @@ const Header = () => {
                 </nav>
 
                 <div className="container-btn">
-                    <button className="btn-login btn-header">
-                        <Link to="">Entrar</Link>
-                    </button>
+                        {/*Este link deverá levar para o formulário de cadastro, quando for desenvolvido.*/}
+                        <Link to="" className="link-login">Entrar</Link>
                 </div>
             </div>
         </header>
