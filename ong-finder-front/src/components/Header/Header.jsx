@@ -38,9 +38,9 @@ const Header = () => {
                         ></div>
                     )}
                     <ul className={`menu ${isOpen ? "menu-open" : ""}`}>
-                        <div className="header-menu">
+                        <li className="header-menu">
                             <h3 className="title-menu">Explorar</h3>
-                        </div>
+                        </li>
                         <li className="menu-option">
                             <Link to="">Início</Link>
                         </li>
