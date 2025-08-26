@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import logo from '../../assets/icons/white-Logotipo.svg';
 import hamburgerMenu from '../../assets/icons/white-menu-hamburger.svg';
 import close from '../../assets/icons/white-close-icon.svg';
+import Banner from "../Banner/Banner";
 import './Header.css';
 
 
@@ -72,7 +73,10 @@ const Header = () => {
                         {/*Este link deverá levar para o formulário de cadastro, quando for desenvolvido.*/}
                         <Link to="" className="link-login">Entrar</Link>
                 </div>
+
+                
             </div>
+            <Banner />
         </header>
     );
 }
