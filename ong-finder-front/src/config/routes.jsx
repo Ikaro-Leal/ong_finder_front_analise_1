@@ -5,6 +5,7 @@ import {
 } from "react-router-dom";
 import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/Home";
+import AuthPage from "../pages/AuthPage/AuthPage";
 
 const router = createBrowserRouter(
     createRoutesFromElements(
@@ -12,6 +13,10 @@ const router = createBrowserRouter(
             <Route path="/" element={ <RootLayout /> } >
                 <Route path="/" element={ <Home /> } />
             </Route>
+
+            {/* Rota para a página de autenticação( login-cadastro)  */}
+            <Route path="/auth" element={ <AuthPage /> } />
+            
         </>
     )
 )
