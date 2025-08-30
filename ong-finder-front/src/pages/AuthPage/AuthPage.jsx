@@ -8,6 +8,7 @@ import AuthToggle from "../../components/Auth/AuthToggle";
 import LoginForm from "../../components/Auth/LoginForm";
 import RegisterOngForm from "../../components/Auth/RegisterOngForm";
 import RegisterUserForm from "../../components/Auth/RegisterUserForm";
+import ReturnButton from "../../components/Auth/ReturnButton";
 
 import styles from './AuthPage.module.css';
 
@@ -40,7 +41,8 @@ function AuthPage(){
             <br />
 
                 {/* <RegisterOngForm/> */}
-                <RegisterUserForm/>
+                {/* <RegisterUserForm/> */}
+                <ReturnButton/>
 
             <br />
             <br />
