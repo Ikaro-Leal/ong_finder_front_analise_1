@@ -7,6 +7,7 @@ import { useState } from "react";
 import AuthToggle from "../../components/Auth/AuthToggle";
 import LoginForm from "../../components/Auth/LoginForm";
 import RegisterOngForm from "../../components/Auth/RegisterOngForm";
+import RegisterUserForm from "../../components/Auth/RegisterUserForm";
 
 import styles from './AuthPage.module.css';
 
@@ -38,7 +39,8 @@ function AuthPage(){
             <br />
             <br />
 
-                <RegisterOngForm/>
+                {/* <RegisterOngForm/> */}
+                <RegisterUserForm/>
 
             <br />
             <br />
