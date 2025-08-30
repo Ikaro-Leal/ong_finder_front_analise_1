@@ -1,5 +1,6 @@
 
 
 .authPageContainer{
-    background-color: blue;
+    font-family: var(--font-main);
+    background-color: lightblue;
 }
