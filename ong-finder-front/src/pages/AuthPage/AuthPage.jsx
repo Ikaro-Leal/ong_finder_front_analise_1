@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import AuthToggle from "../../components/Auth/AuthToggle";
 import LoginForm from "../../components/Auth/LoginForm";
+import RegisterOngForm from "../../components/Auth/RegisterOngForm";
 
 import styles from './AuthPage.module.css';
 
@@ -19,8 +20,8 @@ function AuthPage(){
 
             <br />
             <br />
-
-                {/* <AuthToggle
+{/* 
+                <AuthToggle
                     passado1={valor1}
                     passado2={valor2}
                 />
@@ -32,7 +33,12 @@ function AuthPage(){
             <br />
             <br />
                     
-                    <LoginForm/>
+                    {/* <LoginForm/> */}
+
+            <br />
+            <br />
+
+                <RegisterOngForm/>
 
             <br />
             <br />
