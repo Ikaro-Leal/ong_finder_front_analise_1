@@ -5,6 +5,7 @@ import { useState } from "react";
 // import Button from "../../components/Ui/Button";
 
 import AuthToggle from "../../components/Auth/AuthToggle";
+import LoginForm from "../../components/Auth/LoginForm";
 
 import styles from './AuthPage.module.css';
 
@@ -19,14 +20,19 @@ function AuthPage(){
             <br />
             <br />
 
-                <AuthToggle
+                {/* <AuthToggle
                     passado1={valor1}
                     passado2={valor2}
                 />
 
                 {valor1 === 'view1' && <h1>111111111</h1>}
                 {valor1 === 'view2' && <h1>222222222</h1>}
-                {valor1 === 'view3' && <h1>333333333</h1>}
+                {valor1 === 'view3' && <h1>333333333</h1>} */}
+
+            <br />
+            <br />
+                    
+                    <LoginForm/>
 
             <br />
             <br />
