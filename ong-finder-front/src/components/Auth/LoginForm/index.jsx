@@ -68,6 +68,8 @@ function LoginForm() {
                     }
                 />
 
+                <a href="#">Esqueci a senha</a>
+
             </div>
 
         </form>

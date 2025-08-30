@@ -1,10 +1,10 @@
 import React from "react";
 import styles from "./ReturnButton.module.css"
 
-function ReturnButton( {passadoDoValor2 } ) {
+function ReturnButton( {onReturnClick } ) {
 
     return(
-        <button className={styles.returnButton} onClick={passadoDoValor2}>
+        <button className={styles.returnButton} onClick={onReturnClick}>
             &larr; Voltar para Login
         </button>
     );

@@ -1,8 +1,8 @@
 import React from "react";
 import { useState } from "react";
 
-// import Input from "../../components/Ui/Input";
 // import Button from "../../components/Ui/Button";
+// import Input from "../../components/Ui/Input";
 
 import AuthToggle from "../../components/Auth/AuthToggle";
 import LoginForm from "../../components/Auth/LoginForm";
@@ -14,39 +14,50 @@ import styles from './AuthPage.module.css';
 
 function AuthPage(){    
 
-    const [valor1, valor2] = useState('view3')
+    const [activeView, setActiveView] = useState('login');
+    // const [activeView, setActiveView] = useState('registerUser');
+    // const [activeView, setActiveView] = useState('registerOng');
 
     return(
         <div className={styles.authPageContainer}>
             <h1>Tenebrius</h1>
 
+            {/* <LoginForm/> */}
             <br />
             <br />
-{/* 
+
+            <div className={styles.authWrapper}>
+
+            {activeView === 'registerOng' ? (
+                <ReturnButton onReturnClick={()=> setActiveView('login')}/>
+            ) : (
                 <AuthToggle
-                    passado1={valor1}
-                    passado2={valor2}
+                    currentView={activeView}
+                    onViewChange={setActiveView}
                 />
+            )}
 
-                {valor1 === 'view1' && <h1>111111111</h1>}
-                {valor1 === 'view2' && <h1>222222222</h1>}
-                {valor1 === 'view3' && <h1>333333333</h1>} */}
 
-            <br />
-            <br />
-                    
-                    {/* <LoginForm/> */}
+            {/* complemento do useState: possivel renderização condicional dos outros formulários */}
+            {activeView === 'login' && <LoginForm/>}
+            {activeView === 'registerUser' && <RegisterUserForm/>}
+            {activeView === 'registerOng' && <RegisterOngForm/>}
 
-            <br />
-            <br />
 
-                {/* <RegisterOngForm/> */}
-                {/* <RegisterUserForm/> */}
-                <ReturnButton/>
+            <div className={styles.footerLinks}>
+                {/* <a href="#">Esqueci a senha</a> */}
 
-            <br />
-            <br />
+                {activeView !== 'registerOng' && (
+                    <button
+                        className={styles.linkButton}
+                        onClick={()=> setActiveView('registerOng')}
+                    >Cadastrar Ong
+                    </button>
+                )}
+            </div>
 
+            </div>
+                <h1>Sai da div</h1>
         </div>
     );
 }
