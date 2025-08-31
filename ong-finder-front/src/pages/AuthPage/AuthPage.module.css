@@ -1,6 +1,45 @@
+/* Mobile-First */
 
 
 .authPageContainer{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    background-color: var(--background-secondary-color);
     font-family: var(--font-main);
-    background-color: lightblue;
+    font-size: 1rem;
 }
+
+
+.authWrapper{
+    width: 100%;
+    max-width: 40rem;
+    background-color: var(--background-primary-color);
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+
+.footerLinks{
+    display: flex;
+    justify-content: space-between;
+    justify-content: center;
+}
+
+
+.linkButton{
+    background: none;
+    border: none;
+    color: var(--primary-color-blue);
+    font-family: var(--font-main);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+    align-self: center;
+}
+
+/* =========================================================================================================== */
+/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */

@@ -20,11 +20,11 @@ function AuthPage(){
 
     return(
         <div className={styles.authPageContainer}>
-            <h1>Tenebrius</h1>
+            {/* <h1>Tenebrius</h1>
 
-            {/* <LoginForm/> */}
+            <LoginForm/>
             <br />
-            <br />
+            <br /> */}
 
             <div className={styles.authWrapper}>
 
@@ -57,7 +57,7 @@ function AuthPage(){
             </div>
 
             </div>
-                <h1>Sai da div</h1>
+
         </div>
     );
 }

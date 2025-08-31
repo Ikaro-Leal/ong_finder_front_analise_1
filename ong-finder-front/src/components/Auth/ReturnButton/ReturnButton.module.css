@@ -1,0 +1,20 @@
+/* Mobile-First */
+
+
+.returnButton{
+    background: none;
+    border: none;
+    color: var(--primary-color-blue);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2rem; /* Mesmo espaÃ§amento do AuthToggle */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+
+/* =========================================================================================================== */
+/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */

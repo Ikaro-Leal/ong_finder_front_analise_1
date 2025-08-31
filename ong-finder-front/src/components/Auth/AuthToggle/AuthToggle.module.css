@@ -1,8 +1,37 @@
+/* Mobile-First */
+
+
 .toggleContainer{
-    background-color: aqua;
+    background-color: var(--background-secondary-color);
+    display: flex;
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    border: 0.075rem solid #e0e0e0;
 }
 
-.activeButton{
-    color: blue;
-    background-color: black;
+
+.toggleButton{
+    flex: 1;     /* Os botões vão ocupar todo o espaço disponivel */
+    padding: 0.75rem 1rem;
+    border: none;
+    background-color: transparent;
+    border-radius: 0.5rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.9rem;
+     color: var(--font-secondary-color);
+     cursor: pointer;
+     transition: background-color 0.5s ease, color 0.5s ease;
 }
+
+
+.activeButton{
+    background-color: var(--background-primary-color);
+    color: #333;
+    box-shadow: 0 0.075rem 0.200rem rgba(0, 0, 0, 0.1);
+}
+
+
+/* =========================================================================================================== */
+/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */

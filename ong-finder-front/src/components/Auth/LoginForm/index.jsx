@@ -12,8 +12,6 @@ import Google from "../../../assets/icons/google.svg";
 
 function LoginForm() {
 
-    let iconFacebook = <Facebook/>
-
     return (
         <form className={styles.formContainer}>
 
@@ -53,8 +51,8 @@ function LoginForm() {
                 <Button
                     children={
                         <>
-                            <img src={Facebook} alt="Logo do Facebook" className={styles.icon}/>
-                            <span>Continuar com Facebook</span>
+                            <div className={styles.containerLogo}><img src={Facebook} alt="Logo do Facebook" className={styles.icon}/></div>
+                            <div className={styles.containerSpan}><span>Continuar com Facebook</span></div>
                         </>
                     }
                 />
@@ -62,8 +60,8 @@ function LoginForm() {
                  <Button
                     children={
                         <>
-                            <img src={Google} alt="Logo do Google" className={styles.icon}/>
-                            <span>Continuar com Google</span>
+                            <div className={styles.containerLogo}><img src={Google} alt="Logo do Google" className={styles.icon}/></div>
+                            <div className={styles.containerSpan}><span>Continuar com Google</span></div>
                         </>
                     }
                 />
