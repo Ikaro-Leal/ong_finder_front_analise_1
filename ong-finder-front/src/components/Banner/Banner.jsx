@@ -17,7 +17,7 @@ const Banner = () => {
                 <div className="search-container">
                     <form className='input-group' action="">
                         <input className='input-search' type="text" placeholder="Digite uma cidade ou causa..." name="search" />
-                            <button className='btn-search' type="submit"><img src={lupa} alt="Icone de uma lupa" className='search-icon'/></button>
+                        <button className='btn-search' type="submit"><img src={lupa} alt="Icone de uma lupa" className='search-icon' /></button>
                     </form>
                 </div>
 
