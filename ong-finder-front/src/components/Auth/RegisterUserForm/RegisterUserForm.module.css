@@ -2,20 +2,58 @@
 
 
 .formContainer{
-    background-color: yellowgreen;
+    /* background-color: yellow; */
     width: 100%;
+    max-width: var(--auth-max-large);
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-auth-5lg);
+    padding: 0 var(--spacing-auth-4md);
+}
+
+
+.formContainer h1{
+    width: 100%;
+    max-width: var(--auth-max-medium);
+    font-size: var(--auth-font-size-h1);
+    margin: 0;
+}
+
+
+.formContainer p{
+    width: 100%;
+    max-width: var(--auth-max-medium);
+    text-align: center;
+    margin-bottom: var(--spacing-auth-5lg);
 }
 
 
 .formGrid{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    /* overflow-y: auto;
-    height: 450px; */
+    /* background-color: blue; */
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-auth-5lg);
+    align-items: start;
+    margin-bottom: var(--spacing-auth-6xl);
 }
+
+
+.formGrid > *{
+    width: 100%;
+}
+
+
+.full label{
+    grid-template-columns: 1/-1;
+}
+
+
+
+
+
+
 
 
 /* =========================================================================================================== */

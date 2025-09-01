@@ -1,35 +1,39 @@
+@import '../../../pages/AuthPage/AuthPage.tokens.css';
+
 /* Mobile-First */
 
 
 .toggleContainer{
-    background-color: var(--background-secondary-color);
-    display: flex;
+    background-color: var(--auth-color-bg-toggle);
     width: 100%;
-    border-radius: 0.5rem;
-    padding: 0.25rem;
-    border: 0.075rem solid #e0e0e0;
+    max-width: var(--auth-max-medium);
+    display: flex;
+    padding: var(--spacing-auth-1xxs);
+    border: var(--auth-border-toggle);
+    border-radius: var(--spacing-auth-2xs);
+    margin-bottom: var(--spacing-auth-5lg);
 }
 
 
 .toggleButton{
-    flex: 1;     /* Os botões vão ocupar todo o espaço disponivel */
-    padding: 0.75rem 1rem;
-    border: none;
     background-color: transparent;
-    border-radius: 0.5rem;
-    font-family: var(--font-main);
+    flex: 1;     /* Os botões vão ocupar todo o espaço disponivel */
+    padding: var(--spacing-auth-3sm) var(--spacing-auth-4md);
+    border: none;
+    border-radius: var(--spacing-auth-2xs);
+    font-family: var(--auth-font-main);
     font-weight: 600;
     font-size: 0.9rem;
-     color: var(--font-secondary-color);
-     cursor: pointer;
-     transition: background-color 0.5s ease, color 0.5s ease;
+    color: var(--auth-color-font-toggle);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 
 .activeButton{
-    background-color: var(--background-primary-color);
-    color: #333;
-    box-shadow: 0 0.075rem 0.200rem rgba(0, 0, 0, 0.1);
+    background-color: var(--auth-color-bg-toggle-act);
+    color: var(--auth-color-font-toggle-act);
+    box-shadow: var(--auth-shadow-card);
 }
 
 

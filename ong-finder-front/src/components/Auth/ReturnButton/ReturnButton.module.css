@@ -4,15 +4,15 @@
 .returnButton{
     background: none;
     border: none;
-    color: var(--primary-color-blue);
+    color: var(--auth-color-link);
     cursor: pointer;
-    font-family: var(--font-main);
+    font-family: var(--auth-font-main);
     font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 2rem; /* Mesmo espaÃ§amento do AuthToggle */
+    margin-bottom: var(--spacing-auth-6xl);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    padding: var(--spacing-auth-4md);
 }
 
 

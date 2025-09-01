@@ -18,6 +18,7 @@ function LoginForm() {
             <h1>Acesse sua conta</h1>
             <p>Faça login para continuar com sua doação ou ter acesso aos demais recursos do site!</p>
 
+
             <Input
                 label="E-mail"
                 id="loginEmail"
@@ -34,16 +35,20 @@ function LoginForm() {
                 name="senhaLogin"
                 placeholder="Sua senha"
                 required
+                className={styles.cpfInput}
             />
 
 
             <Button
                 children="Entrar"
                 type="submit"
+                className={styles.enterButton}
             />
 
 
-            <div className={styles.divider}>ou</div>
+            <div className={styles.dividerContainer}>
+                <div className={styles.divider}>ou</div>
+            </div>
 
 
             <div className={styles.socialLoginContainer}>
