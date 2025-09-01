@@ -48,7 +48,7 @@
 }
 
 .menu-close {
-    position: absolute;
+    position: fixed;
     top: 20px;
     right: 20px;
     background: none;
@@ -123,7 +123,6 @@
         align-items: center;
         justify-content: space-between;
         background-color: var(--background-header-color);
-        padding: 0 2rem;
     }
 
     .menu-hamburger {
