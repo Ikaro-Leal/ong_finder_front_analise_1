@@ -20,13 +20,8 @@ function AuthPage(){
 
     return(
         <div className={styles.authPageContainer}>
-            {/* <h1>Tenebrius</h1>
 
-            <LoginForm/>
-            <br />
-            <br /> */}
-
-            <div className={styles.authWrapper}>
+            <main className={styles.authWrapper}>
 
             {activeView === 'registerOng' ? (
                 <ReturnButton onReturnClick={()=> setActiveView('login')}/>
@@ -56,7 +51,7 @@ function AuthPage(){
                 )}
             </div>
 
-            </div>
+            </main>
 
         </div>
     );
