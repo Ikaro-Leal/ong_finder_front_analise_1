@@ -3,7 +3,7 @@
 #root {
   --font-main: "Inter";
   --font-primary-color: #FFFFFF;
-  --font-secondary-color: #757575;
+  --font-secondary-color: #bdbdbd;
   --border-color: #757575;
   --menu-hover-color: #ecebeb;
   --background-primary-color: #FFFFFF;
@@ -30,4 +30,9 @@ body, html {
   margin: 0 auto;
   width: 100%;
   max-width: 90%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
