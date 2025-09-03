@@ -1,0 +1,144 @@
+@import '../../../pages/AuthPage/AuthPage.tokens.css';
+
+/* Mobile-First */
+
+
+.formContainer{
+    width: 100%;
+    max-width: var(--auth-max-large);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-auth-5lg);
+    padding: 0 var(--spacing-auth-4md);
+}
+
+
+.formContainer h1{
+    width: 100%;
+    max-width: var(--auth-max-medium);
+    font-size: var(--auth-font-size-h1);
+    margin: 0;
+}
+
+
+.formContainer p{
+    width: 100%;
+    max-width: var(--auth-max-medium);
+    text-align: center;
+    margin-bottom: var(--spacing-auth-5lg);
+}
+
+
+.dividerContainer{
+    width: 100%;
+}
+
+
+.divider{
+    margin: 1.5rem 0;
+    text-align: center;
+    color: var(--auth-color-OU);
+    position: relative;
+}
+
+
+/* Linha decorativa dentre o "ou" */
+.divider::before,
+.divider::after{
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 0.075rem;
+    background-color: var(--auth-color-OU);
+}
+
+
+.divider::before{
+    left: 0;
+}
+
+
+.divider::after{
+    right: 0;
+}
+
+
+/* FIM Linha decorativa dentre o "ou" */
+
+.socialLoginContainer{
+    width: 100%;
+    max-width: var(--auth-max-micro);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-auth-5lg);
+}
+
+
+.socialLoginContainer button{
+    width: 100%;
+    padding: var(--spacing-auth-2xs) var(--spacing-auth-1xxs);
+    display: flex;
+    align-items: center;
+}
+
+    
+.socialLoginContainer .containerLogo{
+    width: 20%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+
+.socialLoginContainer .containerSpan{
+    width: 80%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+
+.socialLoginContainer span{
+    margin-left: 1rem;
+}
+
+
+
+.socialLoginContainer a{
+    font-size: 0.9rem;
+    color: var(--auth-color-link);
+}
+
+
+.icon{
+    width: 25px ;
+}
+
+
+/* ---------------------------------------------------- */
+/* Botões individuais | Individual buttons */
+
+/* Botão de entrar em login */
+.enterButton{
+    margin-top: 2.5rem;
+    background-color: var(--auth-color-button-ENTRAR-bg);
+    color: var(--auth-color-button-ENTRAR-tx);
+}
+
+
+.enterButton:hover{
+    background-color: var(--auth-color-button-ENTRAR-hover) !important;
+}
+
+
+.enterButton:active{
+    background-color: var(--auth-color-button-ENTRAR-active) !important;
+}
+
+
+
+/* =========================================================================================================== */
+/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */

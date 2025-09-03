@@ -1,0 +1,65 @@
+@import './AuthPage.tokens.css';
+
+/* Mobile-First */
+
+
+.authPageContainer{
+    font-family: var(--auth-font-main);
+    font-size: 1rem;
+    background-color: var(--auth-color-background);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-auth-5lg) var(--spacing-auth-4md);
+}
+
+
+.authWrapper{
+    background-color: var(--auth-color-content);
+    width: 100%;
+    max-width: var(--auth-max-xlarge);
+    padding: var(--spacing-auth-6xl);
+    border-radius: var(--spacing-auth-4md);
+    text-align: center;
+    box-shadow: var(--auth-shadow-card);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.footerLinks{
+    width: 100%;
+    max-width: var(--auth-max-small);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 0.9rem;
+    margin-top: var(--spacing-auth-4md);
+}
+
+
+.linkButton{
+    background: none;
+    border: none;
+    color: var(--auth-color-blue);
+    font-family: var(--auth-font-main);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+    align-self: center;
+    margin-top: var(--spacing-auth-4md);
+}
+
+/* =========================================================================================================== */
+/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */
+
+@media (min-width: 850px){
+
+    .authWrapper {
+        max-width: 44rem; 
+        padding: 2.5rem 3rem;
+    }
+}

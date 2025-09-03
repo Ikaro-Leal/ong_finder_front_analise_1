@@ -1,0 +1,41 @@
+/* Mobile-First */
+
+
+.Button{
+    width: 100%;
+    max-width: var(--auth-max-small);
+    padding: var(--auth-padding-button);
+    border-radius: var(--spacing-auth-2xs);
+    font-weight: 600;
+    cursor: pointer;
+    border: var(--auth-border-button);
+    transition: transform 0.2s ease-in, opacity 0.2s ease-in;
+    text-align: center;
+    font-family: var(--auth-font-main);
+}
+
+
+.Button:hover{
+    opacity: 0.9;
+    background-color: var(--auth-color-button-hover);
+}
+
+.Button:active{
+    background-color: var(--auth-color-button-active);
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+
+.Button:disabled{
+    background-color: var(--auth-color-button-disabled);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+
+
+
+/* =========================================================================================================== */
+/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */

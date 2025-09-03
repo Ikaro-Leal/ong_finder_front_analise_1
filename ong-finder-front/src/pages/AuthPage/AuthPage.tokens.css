@@ -1,0 +1,67 @@
+:root{
+    
+    /* TOKENS da Feature auth. Contidas apenas em auth ( página de autenticação Login-Cadastro ).  */
+    
+    /* Cores - Colors */
+    /* --auth-color- : ; */
+    --auth-color-background : #EEEEEE;
+    --auth-color-content : #FFFFFF;
+    --auth-color-blue: #0C559C;
+    --auth-color-bg-toggle: #EEEEEE;
+    --auth-color-font-toggle : #757575;
+    --auth-color-bg-toggle-act: #FFFFFF;
+    --auth-color-font-toggle-act : #333;             /* Serve em diversos caso. */
+    --auth-color-OU : #757575;
+    --auth-color-link : #0C559C;
+    --auth-color-button-hover : #e0e0e0;
+    --auth-color-button-active : #d0d0d0;
+    --auth-color-button-disabled : #ccc;
+    --auth-color-button-ENTRAR-bg : #4cb050;
+    --auth-color-button-ENTRAR-tx : #ffffff;
+    --auth-color-button-ENTRAR-hover : #449a48;
+    --auth-color-button-ENTRAR-active : #3c873f;
+    /* --auth-color- : ; */
+    /* --auth-color- : ; */
+
+
+    /* Sistema de Espaçamento | padding  */
+
+    --spacing-auth-1xxs: 0.25rem;
+    --spacing-auth-2xs: 0.5rem;
+    --spacing-auth-3sm: 0.75rem;
+    --spacing-auth-4md: 1rem;
+    --spacing-auth-5lg: 1.5rem;
+    --spacing-auth-6xl: 2rem;
+
+
+    /* Tokens Fabris | Tokens Factory */
+
+    --auth-shadow-card: 0 0.250rem 0.750rem rgba(0, 0, 0, 0.2);
+    --auth-border-toggle: 0.075rem solid #e0e0e0; 
+
+    --auth-padding-input: 0.85rem 1.1rem;
+    --auth-border-input: 0.175rem solid #ccc;  /* #e0e0e0 */
+
+    --auth-input-focus: 0 0 0 0.200rem rgba(12, 85, 156, 0.25);
+
+    --auth-padding-button: 0.85rem 1rem;
+    --auth-border-button: 0.175rem solid transparent;
+  
+
+
+
+
+    /* fontes | font */
+    --auth-font-main: "Inter";
+    --auth-font-size-h1: 1.60rem;
+
+
+    /* max-width */
+
+    --auth-max-micro : 15rem;
+    --auth-max-small : 20rem;
+    --auth-max-medium : 25rem;
+    --auth-max-large : 30rem;
+    --auth-max-xlarge : 40rem;
+}
+
