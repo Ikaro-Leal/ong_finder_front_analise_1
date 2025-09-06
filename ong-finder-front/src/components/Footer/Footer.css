@@ -1,0 +1,19 @@
+.footer {
+    background-color: var(--primary-color-blue);
+    color: var(--font-primary-color);
+}
+
+.grid {
+    display: grid;
+    grid-template: 2fr 1fr 2fr / 1fr 1fr;
+    gap: 24px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 90%;
+}
+
+.footer-introduction,
+.icons-media,
+.footer-details {
+    grid-column: 1 / 3;
+}
