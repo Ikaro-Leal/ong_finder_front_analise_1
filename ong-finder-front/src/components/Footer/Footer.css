@@ -33,7 +33,7 @@
 .icons-media {
   display: flex;
   gap: 20px;
-  margin: 2% 0;
+  margin: 4% 0;
 }
 
 .media-icon {
@@ -47,7 +47,8 @@
 
 .list-menus {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  gap: 42px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 42px;
 }
 
 .list {
@@ -95,4 +96,18 @@
 }
 
 @media (min-width: 1024px) {
+  .grid,
+  .list-menus {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-details {
+    grid-column-start: 1;
+    grid-column-end: 3;
+  }
+
+  .details {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }

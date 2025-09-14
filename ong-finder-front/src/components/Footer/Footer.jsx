@@ -17,13 +17,12 @@ export default function Footer() {
                         <img className="logo-image" src={logo} alt="ONG Finder LogoTipo" />
                         <p className="introduction-text">Conectando pessoas com organizações que fazem a diferença
                             Encontre ONGs próximas a você e seja parte da mudança.</p>
-                    </div>
-
-                    <div className="icons-media">
-                        <img className="media-icon" src={facebook} alt="Icone do Facebook" />
-                        <img className="media-icon" src={instagram} alt="Icone do Instagram" />
-                        <img className="media-icon" src={linkedin} alt="Icone do Linkedin" />
-                        <img className="media-icon" src={twitter} alt="Icone do X" />
+                        <div className="icons-media">
+                            <img className="media-icon" src={facebook} alt="Icone do Facebook" />
+                            <img className="media-icon" src={instagram} alt="Icone do Instagram" />
+                            <img className="media-icon" src={linkedin} alt="Icone do Linkedin" />
+                            <img className="media-icon" src={twitter} alt="Icone do X" />
+                        </div>
                     </div>
 
                     <div className="list-menus">
