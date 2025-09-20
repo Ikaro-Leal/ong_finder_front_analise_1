@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+Lembretes.md
+LembretesV1.md
+ProgressBarAnimation.module.css
+ProgressBarAnimation.jsx
+EnvelopeAnimation.module.css
+EnvelopeAnimation.jsx

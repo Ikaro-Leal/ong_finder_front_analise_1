@@ -1,41 +1,68 @@
-/* Mobile-First */
+.Button {
+  width: 100%;
+  padding: var(--auth-padding-button);
+  border: var(--auth-border-button);
+  border-radius: var(--auth-border-radius-main);
+  font-family: var(--auth-font-main);
+  font-weight: var(--auth-font-weight-bold);
+  font-size: var(--auth-font-size-body);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--auth-transition-main);
 
 
-.Button{
-    width: 100%;
-    max-width: var(--auth-max-small);
-    padding: var(--auth-padding-button);
-    border-radius: var(--spacing-auth-2xs);
-    font-weight: 600;
-    cursor: pointer;
-    border: var(--auth-border-button);
-    transition: transform 0.2s ease-in, opacity 0.2s ease-in;
-    text-align: center;
-    font-family: var(--auth-font-main);
+  /* Estilo padrão (ex: botões de login social) */
+  background-color: var(--auth-color-bg-Button);
+  color: var(--auth-color-text-primary);
+  /* Permite que o conteúdo interno (ícone + texto) se alinhe */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-auth-2xs);
 }
 
 
-.Button:hover{
-    opacity: 0.9;
-    background-color: var(--auth-color-button-hover);
-}
-
-.Button:active{
-    background-color: var(--auth-color-button-active);
-    transform: scale(1.02);
-    opacity: 0.9;
+.Button:hover {
+  background-color: var(--auth-color-button-hover);
 }
 
 
-.Button:disabled{
-    background-color: var(--auth-color-button-disabled);
-    cursor: not-allowed;
-    opacity: 0.7;
+.Button:active {
+  background-color: var(--auth-color-button-active);
+  transform: scale(0.98);
 }
 
 
+.Button:disabled {
+  background-color: var(--auth-color-button-disabled);
+  color: var(--auth-color-text-secondary);
+  cursor: not-allowed;
+  transform: none;
+}
 
 
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: not-allowed;
+  background-color: var(--auth-color-button-disabled);
+}
 
-/* =========================================================================================================== */
-/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */
+
+/* COLOCAR A ANIMAÇÃO A ABAIXOO------------------------------------------ */
+
+/* Animação genérica de loading (sem alteração) */
+.loadingSpinner {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0.125rem solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
