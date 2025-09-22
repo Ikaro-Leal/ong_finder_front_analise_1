@@ -1,63 +1,56 @@
-/**
- * ID: AUTH-007
- * File: src/components/shared/AddressForm/index.jsx
- * Tipo: Componente Compartilhado (Astartes)
- * Propósito: Captura e exibe campos de endereço reutilizáveis.
- *
- * Observações gerais:
- * - Consome API pública do IBGE para popular selects de Estado e Município.
- * - Recebe `addressData`, `handleChange` (delegado ao pai) e `errors`.
- * - Implementações:
- *    - AbortController para cancelar requisições pendentes ao desmontar ou trocar estado.
- *    - Loading states (isLoadingStates / isLoadingCities) para feedback ao usuário.
- *    - Error states (errorStates / errorCities) para erros de fetch (mensagens amigáveis).
- *    - Cache básico em memória (useRef) para evitar chamadas repetidas durante a sessão.
- * - A responsabilidade de validação/estado do formulário permanece no componente pai.
- * - Recomendação de acessibilidade: quando exibir mensagens de erro, inclua
- *   elementos com id `${fieldId}-error` e role="alert" para leitores de tela.
- */
-
 import React, { useState, useEffect, useRef } from 'react';
-
 import styles from './AddressForm.module.css';
 
+// Componentes de UI
 import Input from '../../Ui/Input';
 import Select from '../../Ui/Select';
 
 /**
- * ID: AUTH-007-COMP
- * AddressForm — campos de endereço reutilizáveis.
- *
- * @param {{ addressData: Object, handleChange: Function, errors?: Object }} props
- * @param {Object} props.addressData - Objeto com os campos: cep, state, city, district, street, number, complement
- * @param {Function} props.handleChange - Handler delegando alteração ao componente pai (onChange dos inputs/selects)
- * @param {Object} [props.errors] - Objeto com mensagens de erro por campo { cep: '...', state: '...', ... }
- *
- * @returns {JSX.Element}
+ * Componente Compartilhado (Grey Knights) - Formulário de endereço com integração IBGE
+ * 
+ * @componente
+ * @param {Object} props - Propriedades do componente
+ * @param {Object} props.addressData - Dados do endereço a serem preenchidos
+ * @param {Function} props.handleChange - Manipulador de alteração de campos
+ * @param {Object} props.errors - Erros de validação do formulário
+ * @param {Function} props.handleBlur - Manipulador de evento blur para validação
+ * 
+ * @descrição
+ * Componente reutilizável para captura de dados de endereço com integração
+ * com a API do IBGE para busca de estados e municípios brasileiros.
+ * Implementa cache de dados para otimizar performance e reduzir chamadas à API.
+ * 
+ * @comportamento
+ * - Busca automaticamente a lista de estados ao montar o componente
+ * - Busca municípios conforme o estado selecionado
+ * - Aplica cache em memória para estados e municípios
+ * - Gerencia estados de carregamento e erro
  */
+
+
 function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
-  // Opções locais para estados e cidades (para popular selects)
+  // Estados para dados e controle de UI
   const [states, setStates] = useState([]);
   const [cities, setCities] = useState([]);
-
-  // Loading / error states para feedback e controle de UI
   const [isLoadingStates, setIsLoadingStates] = useState(false);
   const [isLoadingCities, setIsLoadingCities] = useState(false);
-
   const [errorStates, setErrorStates] = useState(null);
   const [errorCities, setErrorCities] = useState(null);
 
-  // Cache simples em memória para reduzir número de requests repetidos
-  // statesCacheRef.current: array de options para estados
-  // citiesCacheRef.current: objeto { [stateSigla]: [ {value,label}, ... ] }
+  // Referências para cache de dados
   const statesCacheRef = useRef(null);
   const citiesCacheRef = useRef({});
-
-  // Derivado do prop addressData — quando o pai atualiza `addressData.state`,
-  // o efeito abaixo será reexecutado para buscar as cidades desse estado.
   const selectedState = addressData.state;
 
-  // --- EFEITO: buscar lista de estados (IBGE) com cache e AbortController ---
+  /**
+   * Efeito para carregamento da lista de estados
+   * 
+   * @descrição
+   * Executa uma vez ao montar o componente para buscar a lista de estados
+   * do IBGE. Implementa cache para evitar requisições repetidas.
+   * Inclui cancelamento de requisição ao desmontar o componente.
+   */
+
   useEffect(() => {
     let isMounted = true;
     const controller = new AbortController();
@@ -67,12 +60,13 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
       setErrorStates(null);
 
       try {
-        // Usa cache se disponível
+        // Utiliza cache se disponível
         if (statesCacheRef.current) {
           if (isMounted) setStates(statesCacheRef.current);
           return;
         }
 
+        // Requisição para API do IBGE
         const res = await fetch(
           'https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome',
           { signal: controller.signal }
@@ -83,15 +77,16 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
         }
 
         const data = await res.json();
-        const stateOptions = data.map((uf) => ({ value: uf.sigla, label: uf.nome }));
+        const stateOptions = data.map((uf) => ({
+          value: uf.sigla,
+          label: uf.nome
+        }));
 
         if (isMounted) {
           setStates(stateOptions);
-          // armazena em cache para reutilização
-          statesCacheRef.current = stateOptions;
+          statesCacheRef.current = stateOptions; // Armazena em cache
         }
       } catch (err) {
-        // Ignora abort; para outros erros, registra mensagem e limpa options se necessário
         if (err.name !== 'AbortError') {
           setErrorStates('Erro ao carregar estados.');
           console.error('Erro ao buscar estados:', err);
@@ -103,13 +98,22 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
 
     loadStates();
 
+    // Cleanup: cancela requisição se componente for desmontado
     return () => {
       isMounted = false;
       controller.abort();
     };
   }, []);
 
-  // --- EFEITO: buscar cidades quando o estado selecionado mudar (cache + abort) ---
+  /**
+   * Efeito para carregamento da lista de cidades
+   * 
+   * @descrição
+   * Executa sempre que o estado selecionado é alterado.
+   * Busca os municípios do estado selecionado no IBGE.
+   * Implementa cache por estado para otimizar performance.
+   */
+
   useEffect(() => {
     let isMounted = true;
     const controller = new AbortController();
@@ -119,18 +123,19 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
       setErrorCities(null);
 
       try {
+        // Não carrega cidades se nenhum estado estiver selecionado
         if (!selectedState) {
-          // limpa lista de cidades se nenhum estado selecionado
           if (isMounted) setCities([]);
           return;
         }
 
-        // Usa cache se já carregado anteriormente para esse estado
+        // Utiliza cache se disponível para este estado
         if (citiesCacheRef.current[selectedState]) {
           if (isMounted) setCities(citiesCacheRef.current[selectedState]);
           return;
         }
 
+        // Requisição para API do IBGE - municípios por estado
         const res = await fetch(
           `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${selectedState}/municipios`,
           { signal: controller.signal }
@@ -141,12 +146,14 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
         }
 
         const data = await res.json();
-        const cityOptions = data.map((city) => ({ value: city.nome, label: city.nome }));
+        const cityOptions = data.map((city) => ({
+          value: city.nome,
+          label: city.nome
+        }));
 
         if (isMounted) {
           setCities(cityOptions);
-          // armazena no cache por sigla de estado
-          citiesCacheRef.current[selectedState] = cityOptions;
+          citiesCacheRef.current[selectedState] = cityOptions; // Armazena em cache
         }
       } catch (err) {
         if (err.name !== 'AbortError') {
@@ -161,6 +168,7 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
 
     loadCities();
 
+    // Cleanup: cancela requisição se componente for desmontado
     return () => {
       isMounted = false;
       controller.abort();
@@ -168,139 +176,153 @@ function AddressForm({ addressData, handleChange, errors = {}, handleBlur }) {
   }, [selectedState]);
 
   /**
-   * ID: AUTH-007-H01
-   * handleStateChange — handler local simples para o select de estado.
-   * Observação: não mantém estado local de 'selectedState'; delega a atualização
-   * ao handler do pai (`handleChange`) que atualiza `addressData` no componente pai.
-   *
-   * @param {Event} event - Evento onChange do select de estado
-   * @returns {void}
+   * Manipulador de alteração de estado
+   * 
+   * @param {Object} event - Evento de change do campo de estado
+   * 
+   * @descrição
+   * Repassa o evento para o manipulador do componente pai.
+   * O efeito de cidades será acionado pela mudança no selectedState.
    */
   const handleStateChange = (event) => {
-    // Delegamos ao pai para manter fonte única de verdade (lift state up).
     handleChange(event);
   };
 
-return (
-  <>
-    <h3 className={styles.sectionTitle}>Endereço da ONG</h3>
 
-    <div className={styles.formGrid}>
-      <div className={styles.formField}>
-        <Input
-          label="CEP"
-          id="cep"
-          name="cep"
-          placeholder="CEP da ONG"
-          value={addressData.cep}
-          onChange={handleChange}
-          onBlur={handleBlur} // <<< onBlur aplicado
-        />
-        <div className={styles.errorContainer}>
-          {errors.cep && <p className={styles.errorText}>{errors.cep}</p>}
+  
+    return (
+    <>
+      {/* Título da seção de endereço */}
+      <h3 className={styles.sectionTitle}>Endereço da ONG</h3>
+      
+      <div className={styles.formGrid}>
+        {/* Campo: CEP */}
+        <div className={styles.formField}>
+          <Input
+            label="CEP"
+            id="cep"
+            name="cep"
+            placeholder="CEP da ONG"
+            value={addressData.cep}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            error={errors.cep}
+          />
+          <div className={styles.errorContainer}>
+            {errors.cep && <p className={styles.errorText}>{errors.cep}</p>}
+          </div>
+        </div>
+
+        {/* Campo: Estado com integração IBGE */}
+        <div className={styles.formField}>
+          <Select
+            label="Estado"
+            id="state"
+            name="state"
+            value={addressData.state}
+            onChange={handleStateChange}
+            onBlur={handleBlur}
+            options={[
+              { value: '', label: isLoadingStates ? 'Carregando...' : 'Selecione...' },
+              ...states,
+            ]}
+            disabled={isLoadingStates || !!errorStates}
+            error={errors.state || errorStates}
+          />
+          <div className={styles.errorContainer}>
+            {errors.state && <p className={styles.errorText}>{errors.state}</p>}
+            {errorStates && <p className={styles.errorText}>{errorStates}</p>}
+          </div>
+        </div>
+
+        {/* Campo: Cidade com integração IBGE */}
+        <div className={styles.formField}>
+          <Select
+            label="Cidade"
+            id="city"
+            name="city"
+            value={addressData.city}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            options={[
+              { value: '', label: isLoadingCities ? 'Carregando...' : 'Selecione...' },
+              ...cities,
+            ]}
+            disabled={isLoadingCities || cities.length === 0 || !!errorCities}
+            error={errors.city || errorCities}
+          />
+          <div className={styles.errorContainer}>
+            {errors.city && <p className={styles.errorText}>{errors.city}</p>}
+            {errorCities && <p className={styles.errorText}>{errorCities}</p>}
+          </div>
+        </div>
+
+        {/* Campo: Bairro */}
+        <div className={styles.formField}>
+          <Input
+            label="Bairro"
+            id="district"
+            name="district"
+            placeholder="bairro da ONG"
+            value={addressData.district}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            error={errors.district}
+          />
+          <div className={styles.errorContainer}>
+            {errors.district && <p className={styles.errorText}>{errors.district}</p>}
+          </div>
+        </div>
+
+        {/* Campo: Logradouro */}
+        <div className={styles.formField}>
+          <Input
+            label="Logradouro"
+            id="street"
+            name="street"
+            placeholder="logradouro da ONG"
+            value={addressData.street}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            error={errors.street}
+          />
+          <div className={styles.errorContainer}>
+            {errors.street && <p className={styles.errorText}>{errors.street}</p>}
+          </div>
+        </div>
+
+        {/* Campo: Número */}
+        <div className={styles.formField}>
+          <Input
+            label="Número"
+            id="number"
+            name="number"
+            placeholder="número da ONG"
+            value={addressData.number}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            error={errors.number}
+          />
+          <div className={styles.errorContainer}>
+            {errors.number && <p className={styles.errorText}>{errors.number}</p>}
+          </div>
+        </div>
+
+        {/* Campo: Complemento (opcional) */}
+        <div className={styles.formField}>
+          <Input
+            label="Complemento (opcional)"
+            id="complement"
+            name="complement"
+            placeholder="complemento (opcional)"
+            value={addressData.complement}
+            onChange={handleChange}
+            error={errors.complement}
+          />
         </div>
       </div>
-
-      <div className={styles.formField}>
-        <Select
-          label="Estado"
-          id="state"
-          name="state"
-          value={addressData.state}
-          onChange={handleStateChange}
-          onBlur={handleBlur} // <<< onBlur aplicado
-          options={[
-            { value: '', label: isLoadingStates ? 'Carregando...' : 'Selecione...' },
-            ...states
-          ]}
-          disabled={isLoadingStates || !!errorStates}
-        />
-        <div className={styles.errorContainer}>
-          {errors.state && <p className={styles.errorText}>{errors.state}</p>}
-          {errorStates && <p className={styles.errorText}>{errorStates}</p>}
-        </div>
-      </div>
-
-      <div className={styles.formField}>
-        <Select
-          label="Cidade"
-          id="city"
-          name="city"
-          value={addressData.city}
-          onChange={handleChange}
-          onBlur={handleBlur} // <<< onBlur aplicado
-          options={[
-            { value: '', label: isLoadingCities ? 'Carregando...' : 'Selecione...' },
-            ...cities
-          ]}
-          disabled={isLoadingCities || cities.length === 0 || !!errorCities}
-        />
-        <div className={styles.errorContainer}>
-          {errors.city && <p className={styles.errorText}>{errors.city}</p>}
-          {errorCities && <p className={styles.errorText}>{errorCities}</p>}
-        </div>
-      </div>
-
-      <div className={styles.formField}>
-        <Input
-          label="Bairro"
-          id="district"
-          name="district"
-          placeholder="bairro da ONG"
-          value={addressData.district}
-          onChange={handleChange}
-          onBlur={handleBlur} // <<< onBlur aplicado
-        />
-        <div className={styles.errorContainer}>
-          {errors.district && <p className={styles.errorText}>{errors.district}</p>}
-        </div>
-      </div>
-
-      <div className={styles.formField}>
-        <Input
-          label="Logradouro"
-          id="street"
-          name="street"
-          placeholder="logradouro da ONG"
-          value={addressData.street}
-          onChange={handleChange}
-          onBlur={handleBlur} // <<< onBlur aplicado
-        />
-        <div className={styles.errorContainer}>
-          {errors.street && <p className={styles.errorText}>{errors.street}</p>}
-        </div>
-      </div>
-
-      <div className={styles.formField}>
-        <Input
-          label="Número"
-          id="number"
-          name="number"
-          placeholder="número da ONG"
-          value={addressData.number}
-          onChange={handleChange}
-          onBlur={handleBlur} // <<< onBlur aplicado
-        />
-        <div className={styles.errorContainer}>
-          {errors.number && <p className={styles.errorText}>{errors.number}</p>}
-        </div>
-      </div>
-
-      <div className={styles.formField}>
-        <Input
-          label="Complemento (opcional)"
-          id="complement"
-          name="complement"
-          placeholder="complemento (opcional)"
-          value={addressData.complement}
-          onChange={handleChange}
-          // Complemento é opcional, então não precisa de onBlur
-        />
-      </div>
-    </div>
-  </>
-);
-
+    </>
+  );
 }
 
 export default AddressForm;

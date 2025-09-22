@@ -1,73 +1,44 @@
-// /**
-//  * ID: AUTH-008
-//  * File: src/components/Ui/Button/index.jsx
-//  * Tipo: Componente de UI (Cadia)
-//  * Propósito: Renderiza um botão reutilizável com suporte a estilos customizados.
-//  */
-
-// import React from "react";
-// import styles from "./Button.module.css";
-// import EnvelopeAnimation from "../Animations/EnvelopeAnimation"
-// import ProgressBarAnimation from "../Animations/ProgressBarAnimation"
-
-// /**
-//  * ID: AUTH-008-COMP
-//  * Button — Componente de botão genérico e reutilizável.
-//  *
-//  * @param {Object} props
-//  * @param {React.ReactNode} props.children - Conteúdo do botão (texto, ícones, etc.).
-//  * @param {string} [props.className] - Classe CSS opcional para estilização adicional definida pelo pai.
-//  * @param {Object} rest - Propriedades extras (ex.: type, onClick, aria-*), repassadas diretamente para o <button>.
-//  *
-//  * @returns {JSX.Element}
-//  */
-
-
-// // Agora tem 2 tipos de animação nos buttons spinner e envelope, sendo que envelope é um compomente
-
-
-// function Button({ children, className = '', isLoading, loadingType = 'spinner', ...rest }) {
-//   // ID: AUTH-008-L01
-//   // finalClassName — Combina o estilo base (styles.Button) com classes adicionais vindas do pai.
-//   const finalClassName = `${styles.Button} ${className}`;
-
-
-//   // Função auxiliar para renderizar a animação correta
-//   const renderLoadingAnimation = () => {
-//     switch (loadingType) {
-//       case 'envelope':
-//         return <EnvelopeAnimation />;
-//         case 'progress':
-//         return <ProgressBarAnimation />;
-//       case 'spinner':
-//       default:
-//         return <div className={styles.loadingSpinner}></div>;
-//     }
-//   };
-
-  
-
-
-//   return (
-// <button className={finalClassName} disabled={isLoading} {...rest}>
-//       {isLoading ? renderLoadingAnimation() : children}
-//     </button>
-//   );
-// }
-
-// export default Button;
-
-
-
+/**
+ * ID: AUTH-008
+ * Arquivo: src/components/Ui/Button/index.jsx
+ * Tipo: Componente de UI (Forge World)
+ * 
+ * @componente
+ * @param {Object} props - Propriedades do componente
+ * @param {React.ReactNode} props.children - Conteúdo do botão (texto, ícones, etc.)
+ * @param {string} props.className - Classes CSS adicionais para customização
+ * @param {boolean} props.isLoading - Indica se o botão está em estado de carregamento
+ * @param {string} props.loadingType - Tipo de animação de loading ('spinner', 'progress', 'submit')
+ * @param {Object} rest - Demais propriedades do elemento button nativo
+ * 
+ * @descrição
+ * Componente de botão genérico e altamente customizável com suporte a múltiplos tipos
+ * de animações de loading. Implementa substituição visual completa durante estados
+ * de carregamento com animações especializadas para diferentes contextos.
+ * 
+ * @comportamento
+ * - Renderiza conteúdo normal quando não está carregando
+ * - Substitui por animações específicas durante loading
+ * - Mantém acessibilidade e estados desabilitados apropriados
+ * - Preserva todas as propriedades nativas do elemento button
+ */
 import React from "react";
 import styles from "./Button.module.css";
 import ProgressBarAnimation from "../Animations/ProgressBarAnimation";
 import SubmitAnimation from "../Animations/SubmitAnimation";
 
 function Button({ children, className = '', isLoading, loadingType = 'spinner', ...rest }) {
+  // Combina classes base com classes adicionais
   const finalClassName = `${styles.Button} ${className}`;
 
-  // Se estiver carregando, RENDERIZA A ANIMAÇÃO no lugar do botão.
+  /**
+   * Renderiza animações de loading baseadas no tipo especificado
+   * 
+   * @descrição
+   * Substitui completamente o botão por animações especializadas
+   * durante o estado de carregamento, proporcionando feedback
+   * visual contextual apropriado para diferentes operações
+   */
   if (isLoading) {
     switch (loadingType) {
       case 'progress':
@@ -76,7 +47,7 @@ function Button({ children, className = '', isLoading, loadingType = 'spinner', 
         return <SubmitAnimation />;
       case 'spinner':
       default:
-        // O spinner agora também fica em um contêiner para consistência
+        // Container que mantém a estética do botão durante loading
         return (
           <div className={`${finalClassName} ${styles.loadingContainer}`} disabled>
             <div className={styles.loadingSpinner}></div>
@@ -85,7 +56,7 @@ function Button({ children, className = '', isLoading, loadingType = 'spinner', 
     }
   }
 
-  // Se não estiver carregando, renderiza o botão normal.
+  // Renderização padrão do botão quando não está carregando
   return (
     <button className={finalClassName} disabled={isLoading} {...rest}>
       {children}
