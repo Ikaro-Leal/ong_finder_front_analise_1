@@ -1,131 +1,77 @@
-@import '../../../pages/AuthPage/AuthPage.tokens.css';
+/* O @import são herdamos os tokens da AuthPage. */
 
-/* Mobile-First */
-
-
-.formContainer{
-    width: 100%;
-    max-width: var(--auth-max-large);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-auth-5lg);
-    padding: 0 var(--spacing-auth-4md);
+/* === ESTRUTURA GERAL DO FORMULÁRIO === */
+.formContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;            /* Estica os filhos para preencher a largura */
+  gap: var(--spacing-auth-4md);
 }
 
 
-.formContainer h1{
-    width: 100%;
-    max-width: var(--auth-max-medium);
-    font-size: var(--auth-font-size-h1);
-    margin: 0;
+.formContainer h1 {
+  font-size: var(--auth-font-size-h1);
+  font-weight: var(--auth-font-weight-bold);
+  color: var(--auth-color-text-primary);
+  margin-top: var(--spacing-auth-2xs);
+  margin-bottom: var(--spacing-auth-1xxs);
 }
 
 
-.formContainer p{
-    width: 100%;
-    max-width: var(--auth-max-medium);
-    text-align: center;
-    margin-bottom: var(--spacing-auth-5lg);
+.formContainer p {
+  font-size: var(--auth-font-size-body);
+  color: var(--auth-color-text-secondary);
+  margin-top: 0;
+  margin-bottom: var(--spacing-auth-4md);
 }
 
 
-.dividerContainer{
-    width: 100%;
+.inputsContainer{
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-auth-6xl);
 }
 
 
-.divider{
-    margin: 1.5rem 0;
-    text-align: center;
-    color: var(--auth-color-OU);
-    position: relative;
+/* === CAMPO DE INPUT E MENSAGEM DE ERRO === */
+/* Este contêiner é a chave para o layout estável. */
+.formField {
+  display: flex;
+  flex-direction: column;
+  text-align: inherit;              /* Herda o alinhamento (center/left) da AuthPage */
+  gap: var(--spacing-auth-1xxs) !important;
 }
 
 
-/* Linha decorativa dentre o "ou" */
-.divider::before,
-.divider::after{
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 40%;
-    height: 0.075rem;
-    background-color: var(--auth-color-OU);
+/* O contêiner da mensagem de erro. */
+.errorContainer {
+  /* TÁTICA ANTI-PULO do Error: Reserva um espaço mínimo, mesmo quando vazio. */
+  min-height: var(--spacing-auth-4md); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 
-.divider::before{
-    left: 0;
+/* O texto do erro em si. */
+.error {
+  font-size: var(--auth-font-size-error) !important;
+  color: var(--auth-color-error-text) !important;
+  font-weight: var(--auth-font-weight-regular) !important;
+  margin: 0 !important;
+  margin-top: var(--spacing-auth-1xxs) !important;
 }
 
-
-.divider::after{
-    right: 0;
-}
-
-
-/* FIM Linha decorativa dentre o "ou" */
-
-.socialLoginContainer{
-    width: 100%;
-    max-width: var(--auth-max-micro);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-auth-5lg);
-}
-
-
-.socialLoginContainer button{
-    width: 100%;
-    padding: var(--spacing-auth-2xs) var(--spacing-auth-1xxs);
-    display: flex;
-    align-items: center;
-}
-
-    
-.socialLoginContainer .containerLogo{
-    width: 20%;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-
-.socialLoginContainer .containerSpan{
-    width: 80%;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-}
-
-
-.socialLoginContainer span{
-    margin-left: 1rem;
-}
-
-
-
-.socialLoginContainer a{
-    font-size: 0.9rem;
-    color: var(--auth-color-link);
-}
-
-
-.icon{
-    width: 25px ;
-}
-
-
-/* ---------------------------------------------------- */
-/* Botões individuais | Individual buttons */
 
 /* Botão de entrar em login */
 .enterButton{
-    margin-top: 2.5rem;
-    background-color: var(--auth-color-button-ENTRAR-bg);
-    color: var(--auth-color-button-ENTRAR-tx);
+  margin-top: var(--spacing-auth-5lg) !important;
+  width: 100% !important;
+  max-width: var(--auth-max-small) !important;
+  align-self: center;
+  background-color: var(--auth-color-button-ENTRAR-bg) !important;
+  color: var(--auth-color-button-ENTRAR-tx) !important;
 }
 
 
@@ -139,6 +85,124 @@
 }
 
 
+/* === DIVISOR "ou" === */
+.divider {
+  margin: var(--spacing-auth-3sm) 0;
+  text-align: center;
+  color: var(--auth-color-OU);
+  font-weight: var(--auth-font-weight-bold);
+  font-size: var(--auth-font-size-label);
+  position: relative;
+}
 
-/* =========================================================================================================== */
-/* pc */          /* pc */              /* pc */               /* pc */                 /* pc */
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: var(--auth-line-OU-height);
+  background-color: var(--auth-color-OU-Login);
+}
+
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+
+/* === LOGIN SOCIAL === */
+.socialLoginContainer {
+  max-width: var(--auth-max-small);
+  width: 100%;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-auth-6xl);
+  margin-bottom: var(--spacing-auth-4md);
+}
+
+
+.socialLoginContainer button{
+  max-height: var(--auth-line-social-button-height);
+}
+
+
+.containerLogo{
+  width: 10%;
+}
+
+
+.containerLogo img{
+  width: var(--auth-social-logo-size);
+}
+
+
+.containerSpan{
+  width: 85%;
+  text-align: left;
+  margin-left: var(--spacing-auth-2xs);
+}
+
+
+.socialLoginContainer a {
+  font-size: var(--auth-font-size-label);
+  color: var(--auth-color-link);
+  text-align: center;
+  text-decoration: none;
+  font-weight: var(--auth-font-weight-bold);
+  margin-bottom: -1rem;
+}
+
+
+.socialLoginContainer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ====================================================== */
+
+
+@media (min-width: 800px) {
+
+.formContainer {
+  gap: var(--spacing-auth-3sm);
+}
+
+
+.formContainer h1 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+.inputsContainer{
+  gap: var(--spacing-auth-4md);
+}
+
+
+.formField {
+  gap: 0 !important;
+}
+
+
+/* O contêiner da mensagem de erro. */
+.errorContainer {
+  /* TÁTICA ANTI-PULO: Reserva um espaço mínimo, mesmo quando vazio. */
+  min-height: var(--spacing-auth-5lg); 
+  justify-content: inherit;
+  margin-left: var(--spacing-auth-2xs);
+  /* background-color: violet; */
+}
+
+
+/* Botão de entrar em login */
+.enterButton{
+  margin-top: var(--spacing-auth-4md) !important;
+}
+
+
+
+
+
+}

@@ -7,8 +7,8 @@
     color: var(--auth-color-link);
     cursor: pointer;
     font-family: var(--auth-font-main);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--auth-font-size-body);
+    font-weight: var(--auth-font-weight-bold);
     margin-bottom: var(--spacing-auth-6xl);
     display: flex;
     align-items: center;
